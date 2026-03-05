@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>News Summarizer & Bias Detector</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#eef2f7;
+padding:40px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+textarea{
+width:100%;
+height:200px;
+padding:12px;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:14px;
+}
+
+button{
+margin-top:15px;
+padding:12px 24px;
+background:#4CAF50;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#45a049;
+}
+
+.result{
+margin-top:30px;
+padding:20px;
+background:#f7f9fc;
+border-radius:10px;
+}
+
+.bias-box{
+display:flex;
+gap:20px;
+margin-top:10px;
+}
+
+.bias-item{
+background:white;
+padding:10px 15px;
+border-radius:6px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+.progress {
+width:100%;
+height:10px;
+background:#eee;
+border-radius:5px;
+margin-bottom:10px;
+}
+
+.progress-bar {
+height:10px;
+border-radius:5px;
+}
+
+.left {background:#ff6b6b;}
+.right {background:#4dabf7;}
+.neutral {background:#51cf66;}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>AI News Summarizer & Bias Detector</h2>
+
+<form method="POST">
+    <input 
+type="text" 
+name="url" 
+placeholder="Paste news article URL here"
+style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;margin-bottom:10px;">
+<textarea name="article" placeholder="Paste a news article here...">{{article}}</textarea>
+
+<br>
+
+<button type="submit">Analyze Article</button>
+
+</form>
+
+{% if summary %}
+
+<div class="result">
+
+<h3>Summary</h3>
+<p>{{summary}}</p>
+
+{% if bias %}
+
+<h3>Bias Analysis</h3>
+
+<p><b>Detected Bias:</b> {{ bias.type }}</p>
+
+<div class="progress-container">
+
+<p>Left Bias: {{ bias.left }}%</p>
+<div class="progress">
+<div class="progress-bar left" style="width: {{ bias.left }}%"></div>
+</div>
+
+<p>Neutral: {{ bias.neutral }}%</p>
+<div class="progress">
+<div class="progress-bar neutral" style="width: {{ bias.neutral }}%"></div>
+</div>
+
+<p>Right Bias: {{ bias.right }}%</p>
+<div class="progress">
+<div class="progress-bar right" style="width: {{ bias.right }}%"></div>
+</div>
+
+</div>
+
+{% endif %}
+</div>
+{% endif %}
+</body>
+</html>
